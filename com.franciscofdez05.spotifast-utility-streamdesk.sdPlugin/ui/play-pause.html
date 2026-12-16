@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="es">
+	<head>
+		<meta charset="utf-8" />
+		<title>Play / Pausa</title>
+		<link rel="stylesheet" href="common.css" />
+		<script src="sdpi-components.js"></script>
+	</head>
+	<body>
+		<sdpi-item label="Al pulsar">
+			<sdpi-select setting="playPauseMode" default="toggle">
+				<option value="toggle">Alternar</option>
+				<option value="play">Reproducir</option>
+				<option value="pause">Pausar</option>
+			</sdpi-select>
+		</sdpi-item>
+		<div id="globalSettings"></div>
+		<script src="common.js"></script>
+	</body>
+</html>

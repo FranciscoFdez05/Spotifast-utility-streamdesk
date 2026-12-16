@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="es">
+	<head>
+		<meta charset="utf-8" />
+		<title>Buscar y reproducir</title>
+		<link rel="stylesheet" href="common.css" />
+		<script src="sdpi-components.js"></script>
+	</head>
+	<body>
+		<sdpi-item label="Buscar">
+			<sdpi-textfield setting="searchQuery" maxlength="200" placeholder="Canción, álbum, artista..."></sdpi-textfield>
+		</sdpi-item>
+		<sdpi-item label="Tipo">
+			<sdpi-select setting="searchKind" default="track">
+				<option value="track">Canción</option>
+				<option value="album">Álbum</option>
+				<option value="artist">Artista</option>
+				<option value="playlist">Lista</option>
+			</sdpi-select>
+		</sdpi-item>
+		<div id="globalSettings"></div>
+		<script src="common.js"></script>
+	</body>
+</html>

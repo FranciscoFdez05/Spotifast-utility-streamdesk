@@ -1,0 +1,198 @@
+{
+	"$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+	"UUID": "com.franciscofdez05.spotifast-utility-streamdesk",
+	"Name": "Spotifast Utility",
+	"Version": "0.1.0.0",
+	"Author": "Francisco",
+	"Description": "Controla Spotifast desde Stream Deck u OpenDeck: reproducción, volumen, favoritos, búsquedas y canción actual.",
+	"Category": "Spotifast Utility",
+	"CategoryIcon": "imgs/plugin/category-icon",
+	"Icon": "imgs/plugin/marketplace",
+	"CodePath": "bin/plugin.js",
+	"PropertyInspectorPath": "ui/general.html",
+	"SDKVersion": 3,
+	"Software": {
+		"MinimumVersion": "7.1"
+	},
+	"OS": [
+		{
+			"Platform": "windows",
+			"MinimumVersion": "10"
+		}
+	],
+	"Nodejs": {
+		"Version": "24"
+	},
+	"Actions": [
+		{
+			"UUID": "com.franciscofdez05.spotifast-utility-streamdesk.play-pause",
+			"Name": "Play / Pausa",
+			"Tooltip": "Alterna la reproducción, o fuerza reproducir o pausar.",
+			"Icon": "imgs/actions/play-pause/icon",
+			"PropertyInspectorPath": "ui/play-pause.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/play-pause/key",
+					"TitleAlignment": "bottom"
+				}
+			]
+		},
+		{
+			"UUID": "com.franciscofdez05.spotifast-utility-streamdesk.next",
+			"Name": "Siguiente",
+			"Tooltip": "Salta a la canción siguiente.",
+			"Icon": "imgs/actions/next/icon",
+			"PropertyInspectorPath": "ui/general.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/next/key",
+					"TitleAlignment": "bottom"
+				}
+			]
+		},
+		{
+			"UUID": "com.franciscofdez05.spotifast-utility-streamdesk.previous",
+			"Name": "Anterior",
+			"Tooltip": "Vuelve a la canción anterior.",
+			"Icon": "imgs/actions/previous/icon",
+			"PropertyInspectorPath": "ui/general.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/previous/key",
+					"TitleAlignment": "bottom"
+				}
+			]
+		},
+		{
+			"UUID": "com.franciscofdez05.spotifast-utility-streamdesk.volume-up",
+			"Name": "Subir volumen",
+			"Tooltip": "Sube el volumen de Spotifast.",
+			"Icon": "imgs/actions/volume-up/icon",
+			"PropertyInspectorPath": "ui/volume.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/volume-up/key",
+					"TitleAlignment": "bottom"
+				}
+			]
+		},
+		{
+			"UUID": "com.franciscofdez05.spotifast-utility-streamdesk.volume-down",
+			"Name": "Bajar volumen",
+			"Tooltip": "Baja el volumen de Spotifast.",
+			"Icon": "imgs/actions/volume-down/icon",
+			"PropertyInspectorPath": "ui/volume.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/volume-down/key",
+					"TitleAlignment": "bottom"
+				}
+			]
+		},
+		{
+			"UUID": "com.franciscofdez05.spotifast-utility-streamdesk.volume-dial",
+			"Name": "Volumen (dial)",
+			"Tooltip": "Girar ajusta el volumen, pulsar silencia y tocar alterna la reproducción.",
+			"Icon": "imgs/actions/volume-dial/icon",
+			"PropertyInspectorPath": "ui/volume.html",
+			"Controllers": [
+				"Encoder"
+			],
+			"Encoder": {
+				"Icon": "imgs/actions/volume-dial/key",
+				"layout": "$B1",
+				"TriggerDescription": {
+					"Rotate": "Ajustar volumen",
+					"Push": "Silenciar",
+					"Touch": "Play / Pausa"
+				}
+			},
+			"States": [
+				{
+					"Image": "imgs/actions/volume-dial/key",
+					"TitleAlignment": "bottom"
+				}
+			]
+		},
+		{
+			"UUID": "com.franciscofdez05.spotifast-utility-streamdesk.like",
+			"Name": "Me gusta",
+			"Tooltip": "Añade o quita la canción actual de tus favoritos.",
+			"Icon": "imgs/actions/like/icon",
+			"PropertyInspectorPath": "ui/general.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"SupportedInMultiActions": false,
+			"States": [
+				{
+					"Image": "imgs/actions/like/key",
+					"TitleAlignment": "bottom"
+				}
+			]
+		},
+		{
+			"UUID": "com.franciscofdez05.spotifast-utility-streamdesk.play-search",
+			"Name": "Buscar y reproducir",
+			"Tooltip": "Busca un texto y reproduce el mejor resultado.",
+			"Icon": "imgs/actions/play-search/icon",
+			"PropertyInspectorPath": "ui/play-search.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/play-search/key",
+					"TitleAlignment": "bottom"
+				}
+			]
+		},
+		{
+			"UUID": "com.franciscofdez05.spotifast-utility-streamdesk.now-playing",
+			"Name": "Sonando ahora",
+			"Tooltip": "Muestra el título y el artista; al pulsar alterna la reproducción.",
+			"Icon": "imgs/actions/now-playing/icon",
+			"PropertyInspectorPath": "ui/general.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/now-playing/key",
+					"TitleAlignment": "bottom"
+				}
+			]
+		},
+		{
+			"UUID": "com.franciscofdez05.spotifast-utility-streamdesk.open",
+			"Name": "Abrir Spotifast",
+			"Tooltip": "Abre Spotifast o trae su ventana al frente.",
+			"Icon": "imgs/actions/open/icon",
+			"PropertyInspectorPath": "ui/general.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/open/key",
+					"TitleAlignment": "bottom"
+				}
+			]
+		}
+	]
+}

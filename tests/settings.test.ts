@@ -1,0 +1,37 @@
+import { describe, expect, it } from "vitest";
+
+import { parseGlobalSettings, parsePlayPauseMode, parseSearchSettings, parseVolumeStep } from "../src/config/settings";
+
+describe("ajustes", () => {
+	it("usa valores por defecto con un objeto vacío", () => {
+		expect(parseGlobalSettings({})).toEqual({ executablePath: "", pollSeconds: 2, isMarqueeEnabled: true });
+		expect(parseVolumeStep({})).toBe(5);
+		expect(parsePlayPauseMode({})).toBe("toggle");
+		expect(parseSearchSettings({})).toEqual({ kind: "track", query: "" });
+	});
+
+	it("quita las comillas de una ruta copiada del Explorador", () => {
+		expect(parseGlobalSettings({ executablePath: ' "C:\\Mi carpeta\\spotifast.exe" ' }).executablePath).toBe(
+			"C:\\Mi carpeta\\spotifast.exe",
+		);
+	});
+
+	it("acepta números como texto y los limita al rango válido", () => {
+		expect(parseVolumeStep({ volumeStep: "10" })).toBe(10);
+		expect(parseVolumeStep({ volumeStep: 0 })).toBe(1);
+		expect(parseVolumeStep({ volumeStep: 500 })).toBe(100);
+		expect(parseVolumeStep({ volumeStep: "abc" })).toBe(5);
+		expect(parseVolumeStep({ volumeStep: null })).toBe(5);
+		expect(parseGlobalSettings({ pollSeconds: 0 }).pollSeconds).toBe(1);
+	});
+
+	it("descarta opciones desconocidas", () => {
+		expect(parsePlayPauseMode({ playPauseMode: "stop" })).toBe("toggle");
+		expect(parseSearchSettings({ searchKind: "show" }).kind).toBe("track");
+	});
+
+	it("limpia los caracteres que Spotifast rechazaría", () => {
+		expect(parseSearchSettings({ searchQuery: " danza\trota\n" }).query).toBe("danza rota");
+		expect(parseSearchSettings({ searchQuery: "a".repeat(250) }).query).toHaveLength(200);
+	});
+});

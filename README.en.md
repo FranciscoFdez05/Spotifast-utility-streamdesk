@@ -1,0 +1,149 @@
+<p align="center">
+	<a href="README.md"><img src="https://img.shields.io/badge/README-Espa%C3%B1ol-3DDC97" alt="Leer en español" /></a> · <b>English</b>
+</p>
+
+<p align="center">
+	<img src="assets/logo.svg" alt="Spotifast Utility logo" width="140" />
+</p>
+
+<h1 align="center">Spotifast-utility-streamdesk</h1>
+
+<p align="center">
+	<img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4" alt="Windows 10 and 11" />
+	<img src="https://img.shields.io/badge/Stream%20Deck-7.1%2B-14181D" alt="Stream Deck 7.1 or later" />
+	<img src="https://img.shields.io/badge/OpenDeck-compatible-3DDC97" alt="OpenDeck compatible" />
+	<img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license" />
+</p>
+
+A plugin to control [Spotifast](https://spotifast.rocks) from a Stream Deck, using either the official Elgato software or [OpenDeck](https://github.com/nekename/OpenDeck). It relies on Spotifast's command line: it asks for no credentials and does not connect to the Spotify Web API.
+
+<p align="center">
+	<img src="assets/preview.png" alt="Plugin keys" width="700" />
+</p>
+
+## ✨ Features ✨
+
+The plugin interface is in Spanish only, so the name shown in the action list is given in brackets.
+
+| Action | What it does | What it shows |
+| --- | --- | --- |
+| Play / Pause (Play / Pausa) | Toggles playback, or forces play or pause | Current state |
+| Next and Previous (Siguiente, Anterior) | Change track | Icon |
+| Volume up and down (Subir volumen, Bajar volumen) | Change the volume in steps of 1 to 25% | Current volume |
+| Volume dial (Volumen (dial)) | Rotate to adjust, press to mute, touch the screen to toggle playback | Track, volume and bar |
+| Like (Me gusta) | Adds the track to your favourites or removes it | Filled or outlined heart |
+| Search and play (Buscar y reproducir) | Searches for a track, album, artist or playlist and plays the best match | Search text |
+| Now playing (Sonando ahora) | Toggles playback when pressed | Title and artist |
+| Open Spotifast (Abrir Spotifast) | Opens it or brings its window to the front | Icon |
+
+- Text that does not fit scrolls as a marquee, which can be turned off.
+- All keys share a single status query. It stops when no keys are visible and slows down to every 30 seconds while Spotifast is closed.
+- The key shows why something failed: `Sin ejecutable` (executable not found), `Cerrado` (closed), `Sin respuesta` (no response) or `Error`.
+
+## 🖥 Requirements
+
+- Windows 10 or 11.
+- [Spotifast](https://spotifast.rocks) installed and signed in. Tested with version 0.18.0.
+- One of these two programs:
+
+| Program | Version | Extra requirement |
+| --- | --- | --- |
+| Elgato Stream Deck | 7.1 or later | None: it bundles its own Node.js |
+| OpenDeck | Based on 2.14.3 | [Node.js](https://nodejs.org) 20 or later installed system-wide and in the PATH (24 recommended) |
+
+## 📦 Installation guide ⚙
+
+### Quick way
+
+1. Install [Node.js 24](https://nodejs.org) and download this project.
+2. Double-click `instalar.cmd`.
+3. Type `1` for Elgato Stream Deck or `2` for OpenDeck.
+4. Follow the last message in the window (in Spanish): confirm the installation or restart the program.
+
+To do it by hand, follow the steps for your program.
+
+### Elgato Stream Deck
+
+1. Get the `.streamDeckPlugin` file (see [Building from source](#building-from-source)).
+2. Double-click it and confirm the installation.
+3. Look for the **Spotifast Utility** category in the action list.
+
+### OpenDeck
+
+1. Install Node.js and check in a new terminal that `node --version` reports 20 or later.
+2. Restart OpenDeck completely, including from the tray, so that it detects Node.js.
+3. Open **Plugins**, use the install from file button and pick the same `.streamDeckPlugin`.
+4. Look for the **Spotifast Utility** category in the action list.
+
+A yellow warning next to the plugin means it did not start, almost always because OpenDeck cannot find Node.js. Logs are in `%APPDATA%\opendeck\logs\`.
+
+### Building from source
+
+You need Node.js 24.
+
+```bash
+npm install
+npm run pack
+```
+
+The file is written to `dist/`. Other commands:
+
+| Command | Purpose |
+| --- | --- |
+| `npm run build` | Builds the plugin |
+| `npm run watch` | Builds on save and restarts the plugin in the Elgato software |
+| `npm run link` | Links the folder to the Elgato software; restart it afterwards |
+| `npm test` | Builds and runs the tests |
+| `npm run lint` | Checks the code style |
+| `npm run icons` | Regenerates the SVG icons |
+
+## 📋 Usage guide 🕹
+
+1. Drag an action onto a key, or **Volumen (dial)** onto a dial.
+2. Select it to see its settings.
+
+| Setting | Applies to | Default |
+| --- | --- | --- |
+| On press (Al pulsar) | Play / Pause | Toggle |
+| Step (Paso) | Volume actions | 5% |
+| Search and Type (Buscar, Tipo) | Search and play | Empty, track |
+| Spotifast.exe | All keys | Automatic detection |
+| Update every (Actualizar cada) | All keys | 2 seconds |
+| Long text (Textos largos) | All keys | Scroll |
+
+Automatic detection looks in `%LOCALAPPDATA%\Programs\Spotifast` and in the PATH. If you use the portable version or another folder, type the path in **Spotifast.exe**. The portable version only answers to its own executable.
+
+### Differences between the two programs
+
+| Topic | Elgato Stream Deck | OpenDeck |
+| --- | --- | --- |
+| Multi actions | Set **Al pulsar** to **Reproducir** (play) or **Pausar** (pause) to force a state | Same. OpenDeck does not send the desired state, so it is configured in the action |
+| Marquee | No side effects | Every image change makes it save the profile to disk, at most every 30 seconds. Turn the marquee off if that matters to you |
+| Executable path | Text field | Text field. The file picker is avoided because it does not return the real path there |
+
+### Limitations
+
+- **Like** is not available in multi actions, because Spotifast can only toggle it.
+- When a search finds nothing, Spotifast says so in its window and the key cannot tell.
+- The plugin interface is in Spanish only.
+
+### Future improvements
+
+- Show the cover art, which Spotifast already provides as a web address. It requires downloading images from Spotify's servers.
+- Use the Spotify Web API for features the command line does not offer. It requires Premium, your own Client ID and an OAuth sign-in.
+
+## 🤝 Contributing 🤝
+
+Issues and pull requests are welcome. Before submitting changes, run `npm run lint` and `npm test`, and go through the [manual test checklist](docs/checklist-pruebas.md) (in Spanish) on the program you use.
+
+The tests include a simulated host that starts the built plugin using OpenDeck's protocol.
+
+## 📜 License
+
+[MIT](LICENSE). Includes [sdpi-components](https://sdpi-components.dev) (MIT) and icons based on [Material Icons](https://github.com/google/material-design-icons) (Apache 2.0).
+
+Independent project, not affiliated with Spotify, Elgato, OpenDeck or the authors of Spotifast.
+
+---
+
+<p align="center">Developed with ❤ by <a href="https://github.com/FranciscoFdez05">Francisco</a></p>

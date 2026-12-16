@@ -1,0 +1,18 @@
+hr {
+	border: 0;
+	border-top: 1px solid #4a4a4a;
+	margin: 12px 0;
+}
+
+.note,
+#executableStatus {
+	color: #9c9c9c;
+	font-family: "Segoe UI", Arial, sans-serif;
+	font-size: 11px;
+	margin: 0 0 8px 95px;
+	overflow-wrap: anywhere;
+}
+
+#executableStatus.missing {
+	color: #ff7a6b;
+}
