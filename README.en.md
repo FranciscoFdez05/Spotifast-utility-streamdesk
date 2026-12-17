@@ -55,6 +55,14 @@ The plugin interface is in Spanish only, so the name shown in the action list is
 
 ### Quick way
 
+1. Download `com.franciscofdez05.spotifast-utility-streamdesk.streamDeckPlugin` from the [latest release](https://github.com/FranciscoFdez05/Spotifast-utility-streamdesk/releases/latest).
+2. Elgato Stream Deck: double-click the file and confirm the installation.
+3. OpenDeck: open **Plugins**, use the install from file button and pick the downloaded file. It needs Node.js (see [OpenDeck](#opendeck)).
+
+Nothing needs to be built.
+
+### With the installer
+
 1. Install [Node.js 24](https://nodejs.org) and download this project.
 2. Double-click `instalar.cmd`.
 3. Type `1` for Elgato Stream Deck or `2` for OpenDeck.
@@ -64,7 +72,7 @@ To do it by hand, follow the steps for your program.
 
 ### Elgato Stream Deck
 
-1. Get the `.streamDeckPlugin` file (see [Building from source](#building-from-source)).
+1. Download the `.streamDeckPlugin` file from the [latest release](https://github.com/FranciscoFdez05/Spotifast-utility-streamdesk/releases/latest) or build it yourself (see [Building from source](#building-from-source)).
 2. Double-click it and confirm the installation.
 3. Look for the **Spotifast Utility** category in the action list.
 
@@ -96,6 +104,12 @@ The file is written to `dist/`. Other commands:
 | `npm test` | Builds and runs the tests |
 | `npm run lint` | Checks the code style |
 | `npm run icons` | Regenerates the SVG icons |
+
+### Publishing a version
+
+1. Bump the version in `package.json` and in `Version` in `manifest.json` (four numbers, for example `0.2.0.0`).
+2. Create and push the tag: `git tag v0.2.0` and `git push origin v0.2.0`.
+3. GitHub Actions runs the lint and the tests, builds the `.streamDeckPlugin` and publishes it in a release. If the tag does not match the version in `package.json`, it fails without publishing.
 
 ## 📋 Usage guide 🕹
 

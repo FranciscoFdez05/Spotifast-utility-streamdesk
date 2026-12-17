@@ -53,6 +53,14 @@ Plugin para controlar [Spotifast](https://spotifast.rocks) desde un Stream Deck,
 
 ### Forma rápida
 
+1. Descarga `com.franciscofdez05.spotifast-utility-streamdesk.streamDeckPlugin` de la [última release](https://github.com/FranciscoFdez05/Spotifast-utility-streamdesk/releases/latest).
+2. Elgato Stream Deck: haz doble clic en el archivo y confirma la instalación.
+3. OpenDeck: abre **Plugins**, pulsa el botón de instalar desde archivo y elige el archivo descargado. Necesita Node.js (ver [OpenDeck](#opendeck)).
+
+No hace falta compilar nada.
+
+### Con el instalador
+
 1. Instala [Node.js 24](https://nodejs.org) y descarga este proyecto.
 2. Haz doble clic en `instalar.cmd`.
 3. Escribe `1` para Elgato Stream Deck o `2` para OpenDeck.
@@ -62,7 +70,7 @@ Si prefieres hacerlo a mano, sigue los pasos de tu programa.
 
 ### Elgato Stream Deck
 
-1. Consigue el archivo `.streamDeckPlugin` (ver [Compilar desde el código](#compilar-desde-el-código)).
+1. Descarga el archivo `.streamDeckPlugin` de la [última release](https://github.com/FranciscoFdez05/Spotifast-utility-streamdesk/releases/latest) o genéralo tú (ver [Compilar desde el código](#compilar-desde-el-código)).
 2. Haz doble clic en él y confirma la instalación.
 3. Busca la categoría **Spotifast Utility** en la lista de acciones.
 
@@ -94,6 +102,12 @@ El archivo queda en `dist/`. Otros comandos:
 | `npm test` | Compila y ejecuta los tests |
 | `npm run lint` | Revisa el estilo |
 | `npm run icons` | Regenera los iconos SVG |
+
+### Publicar una versión
+
+1. Sube la versión en `package.json` y en `Version` de `manifest.json` (con cuatro números, por ejemplo `0.2.0.0`).
+2. Crea y sube la etiqueta: `git tag v0.2.0` y `git push origin v0.2.0`.
+3. GitHub Actions pasa el lint y los tests, genera el `.streamDeckPlugin` y lo publica en una release. Si la etiqueta no coincide con la versión de `package.json`, falla sin publicar.
 
 ## 📋 Guía de uso 🕹
 
