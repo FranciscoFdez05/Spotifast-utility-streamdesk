@@ -35,7 +35,7 @@ const registrationInfo = {
 		platformVersion: "10.0.26300",
 		version: "7.1.0",
 	},
-	plugin: { uuid: pluginFolder, version: "0.1.0.0" },
+	plugin: { uuid: pluginFolder, version: "0.8.0.0" },
 	devicePixelRatio: 0,
 	colors: {},
 	devices: [{ id: deviceId, name: "Stream Deck", size: { rows: 3, columns: 5 }, type: 0 }],
