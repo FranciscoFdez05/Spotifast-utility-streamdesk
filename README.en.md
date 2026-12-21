@@ -9,6 +9,7 @@
 <h1 align="center">Spotifast-utility-streamdesk</h1>
 
 <p align="center">
+	<a href="https://github.com/FranciscoFdez05/Spotifast-utility-streamdesk/releases/latest"><img src="https://img.shields.io/badge/version-0.8.0-3DDC97" alt="Version 0.8.0" /></a>
 	<img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4" alt="Windows 10 and 11" />
 	<img src="https://img.shields.io/badge/Stream%20Deck-7.1%2B-14181D" alt="Stream Deck 7.1 or later" />
 	<img src="https://img.shields.io/badge/OpenDeck-compatible-3DDC97" alt="OpenDeck compatible" />
@@ -107,7 +108,7 @@ The file is written to `dist/`. Other commands:
 
 ### Publishing a version
 
-1. Bump the version in `package.json` and in `Version` in `manifest.json` (four numbers, for example `0.2.0.0`).
+1. Bump the version in `package.json`, in `Version` in `manifest.json` (four numbers, for example `0.2.0.0`) and in the version badge of both READMEs.
 2. Create and push the tag: `git tag v0.2.0` and `git push origin v0.2.0`.
 3. GitHub Actions runs the lint and the tests, builds the `.streamDeckPlugin` and publishes it in a release. If the tag does not match the version in `package.json`, it fails without publishing.
 
