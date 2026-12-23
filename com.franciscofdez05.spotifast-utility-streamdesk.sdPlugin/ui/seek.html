@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es">
+	<head>
+		<meta charset="utf-8" />
+		<title>Avanzar o retroceder</title>
+		<link rel="stylesheet" href="common.css" />
+		<script src="sdpi-components.js"></script>
+	</head>
+	<body>
+		<sdpi-item label="Salto">
+			<sdpi-select setting="seekSeconds" default="10" value-type="number">
+				<option value="-60">Retroceder 60 s</option>
+				<option value="-30">Retroceder 30 s</option>
+				<option value="-15">Retroceder 15 s</option>
+				<option value="-10">Retroceder 10 s</option>
+				<option value="-5">Retroceder 5 s</option>
+				<option value="5">Avanzar 5 s</option>
+				<option value="10">Avanzar 10 s</option>
+				<option value="15">Avanzar 15 s</option>
+				<option value="30">Avanzar 30 s</option>
+				<option value="60">Avanzar 60 s</option>
+			</sdpi-select>
+		</sdpi-item>
+		<div id="globalSettings"></div>
+		<script src="common.js"></script>
+	</body>
+</html>

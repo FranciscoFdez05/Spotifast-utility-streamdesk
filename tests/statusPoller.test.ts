@@ -4,7 +4,21 @@ import type { PlayerStatus, TrackStatus } from "../src/services/playerStatus";
 import { SpotifastError } from "../src/services/spotifastError";
 import { StatusPoller } from "../src/services/statusPoller";
 
-const track: TrackStatus = { kind: "track", isPlaying: true, title: "Go", artists: "Band", volume: 98, isSaved: true };
+const track: TrackStatus = {
+	kind: "track",
+	isPlaying: true,
+	title: "Go",
+	artists: "Band",
+	volume: 98,
+	isSaved: true,
+	coverUrl: null,
+	album: "First",
+	device: "PC",
+	positionMs: 0,
+	durationMs: 200_000,
+	isShuffleOn: false,
+	repeat: "off",
+};
 
 const readStatus = vi.fn<() => Promise<PlayerStatus>>();
 const onError = vi.fn();

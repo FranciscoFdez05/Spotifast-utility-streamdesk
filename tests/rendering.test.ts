@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 
+import { formatTime } from "../src/rendering/formatTime";
 import { needsMarquee, renderKey, type KeyView } from "../src/rendering/keyRenderer";
 import { estimateTextWidth, getMarqueePositions, truncateText } from "../src/rendering/marquee";
 
@@ -19,6 +20,38 @@ describe("imagen de las teclas", () => {
 		expect(needsMarquee(createView("Go", "Band"))).toBe(false);
 		expect(needsMarquee(createView("Go", "Un artista con un nombre muy largo"))).toBe(true);
 		expect(needsMarquee(createView())).toBe(false);
+	});
+
+	it("atenúa la portada solo en pausa y pone el texto y la posición encima", () => {
+		const image = "data:image/jpeg;base64,Zm90bw==";
+		const render = (isDimmed: boolean, ...lines: string[]) =>
+			decode(renderKey({ ...createView(...lines), cover: { image, isDimmed } }, still));
+
+		expect(render(false)).toContain(`xlink:href="${image}"`);
+		expect(render(false)).not.toContain('fill-opacity="0.55"');
+		expect(render(true)).toContain('fill-opacity="0.55"');
+		const captioned = decode(renderKey({ ...createView("Go"), cover: { image, isDimmed: false, tag: "2" } }, still));
+		expect(captioned).toMatch(/<image.*>Go<.*>2</);
+	});
+
+	it("coloca el icono arriba y el texto abajo, también con la portada atenuada", () => {
+		const cover = { image: "data:image/jpeg;base64,Zm90bw==", isDimmed: false };
+		const svg = decode(renderKey({ ...createView("Go"), cover }, still));
+		expect(svg).toContain('cx="118" cy="26"');
+		expect(svg).toContain(">Go<");
+
+		const dimmed = decode(renderKey({ ...createView("Go"), cover: { ...cover, isDimmed: true } }, still));
+		expect(dimmed).toMatch(/fill-opacity="0.55".*>Go</);
+	});
+
+	it("dibuja la barra de progreso en proporción", () => {
+		const render = (progress?: number) => decode(renderKey({ ...createView("1:00"), progress }, still));
+		expect(render(0.5)).toContain('width="60" height="5"');
+		expect(render()).not.toContain('height="5"');
+	});
+
+	it("da formato a los tiempos", () => {
+		expect([0, 185_000, 3_729_000].map(formatTime)).toEqual(["0:00", "3:05", "1:02:09"]);
 	});
 
 	it("recorta con puntos suspensivos si la marquesina está desactivada", () => {

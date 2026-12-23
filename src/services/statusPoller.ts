@@ -12,6 +12,8 @@ export type StatusPollerOptions = {
 	client: Pick<SpotifastClient, "readStatus">;
 	getIntervalMs: () => number;
 	onError?: (error: SpotifastError) => void;
+	// Recibe cada cambio antes que las teclas.
+	onStatus?: (status: PlayerStatus) => void;
 };
 
 export class StatusPoller {
@@ -124,6 +126,7 @@ export class StatusPoller {
 			return;
 		}
 		this.#status = status;
+		this.#options.onStatus?.(status);
 		for (const listener of [...this.#listeners.values()]) {
 			listener(status);
 		}

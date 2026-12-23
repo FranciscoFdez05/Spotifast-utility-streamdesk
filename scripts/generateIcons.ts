@@ -24,6 +24,14 @@ const actionIcons: Record<string, IconName> = {
 	"play-search": "search",
 	"now-playing": "note",
 	open: "open",
+	"queue-track": "queue",
+	"queue-list": "queue",
+	progress: "clock",
+	"track-info": "album",
+	shuffle: "shuffle",
+	repeat: "repeat",
+	seek: "forward",
+	mute: "volumeOff",
 };
 
 function writeSvg(filePath: string, size: number, content: string): void {

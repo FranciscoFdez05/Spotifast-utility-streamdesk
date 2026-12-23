@@ -6,7 +6,10 @@ import { afterEach, describe, expect, it } from "vitest";
 
 import { actionPrefix, decodeImage, OpenDeckHost, pluginFolder } from "./helpers/openDeckHost";
 
-const keyActions = ["play-pause", "next", "previous", "volume-up", "volume-down", "like", "play-search", "now-playing", "open"];
+const keyActions = [
+	...["play-pause", "next", "previous", "volume-up", "volume-down", "like", "play-search", "now-playing", "open"],
+	...["queue-track", "queue-list", "progress", "track-info", "shuffle", "repeat", "seek", "mute"],
+];
 
 // Eventos que OpenDeck 2.14.3 sabe interpretar; cualquier otro lo descarta con un aviso.
 const supportedEvents = new Set([

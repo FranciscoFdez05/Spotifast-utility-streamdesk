@@ -1,12 +1,21 @@
 import { describe, expect, it } from "vitest";
 
-import { parseGlobalSettings, parsePlayPauseMode, parseSearchSettings, parseVolumeStep } from "../src/config/settings";
+import {
+	parseGlobalSettings,
+	parseIsCoverVisible,
+	parsePlayPauseMode,
+	parseQueuePosition,
+	parseSearchSettings,
+	parseSeekSeconds,
+	parseVolumeStep,
+} from "../src/config/settings";
 
 describe("ajustes", () => {
 	it("usa valores por defecto con un objeto vacío", () => {
 		expect(parseGlobalSettings({})).toEqual({ executablePath: "", pollSeconds: 2, isMarqueeEnabled: true });
 		expect(parseVolumeStep({})).toBe(5);
 		expect(parsePlayPauseMode({})).toBe("toggle");
+		expect(parseIsCoverVisible({})).toBe(true);
 		expect(parseSearchSettings({})).toEqual({ kind: "track", query: "" });
 	});
 
@@ -23,6 +32,11 @@ describe("ajustes", () => {
 		expect(parseVolumeStep({ volumeStep: "abc" })).toBe(5);
 		expect(parseVolumeStep({ volumeStep: null })).toBe(5);
 		expect(parseGlobalSettings({ pollSeconds: 0 }).pollSeconds).toBe(1);
+	});
+
+	it("limita la posición en la cola y no admite un salto de cero segundos", () => {
+		expect([undefined, "3", 0, 99].map((queuePosition) => parseQueuePosition(queuePosition === undefined ? {} : { queuePosition }))).toEqual([1, 3, 1, 10]);
+		expect([-30, 0, "abc"].map((seekSeconds) => parseSeekSeconds({ seekSeconds }))).toEqual([-30, 10, 10]);
 	});
 
 	it("descarta opciones desconocidas", () => {

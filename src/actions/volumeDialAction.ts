@@ -27,6 +27,7 @@ export class VolumeDialAction extends SingletonAction {
 	readonly #services: PluginServices;
 	#pendingDelta = 0;
 	#isSending = false;
+	readonly #lastFeedback = new Map<string, string>();
 
 	constructor(services: PluginServices) {
 		super();
@@ -39,6 +40,7 @@ export class VolumeDialAction extends SingletonAction {
 		}
 		const dial = event.action;
 		this.#services.poller.subscribe(dial.id, (status) => this.#showStatus(dial, status));
+		this.#lastFeedback.delete(dial.id);
 		this.#showStatus(dial, this.#services.poller.status);
 	}
 
@@ -90,7 +92,14 @@ export class VolumeDialAction extends SingletonAction {
 	}
 
 	#showStatus(dial: DialAction<JsonObject>, status: PlayerStatus): void {
-		dial.setFeedback(buildFeedback(status)).catch((error: unknown) => {
+		// El estado cambia en cada lectura por la posición de la canción, que aquí no se muestra.
+		const feedback = buildFeedback(status);
+		const feedbackKey = JSON.stringify(feedback);
+		if (feedbackKey === this.#lastFeedback.get(dial.id)) {
+			return;
+		}
+		this.#lastFeedback.set(dial.id, feedbackKey);
+		dial.setFeedback(feedback).catch((error: unknown) => {
 			this.#services.logError(`No se ha podido actualizar el dial: ${String(error)}`);
 		});
 	}

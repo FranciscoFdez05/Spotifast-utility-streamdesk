@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es">
+	<head>
+		<meta charset="utf-8" />
+		<title>Canción en cola</title>
+		<link rel="stylesheet" href="common.css" />
+		<script src="sdpi-components.js"></script>
+	</head>
+	<body>
+		<sdpi-item label="Posición">
+			<sdpi-select setting="queuePosition" default="1" value-type="number">
+				<option value="1">1.ª (siguiente)</option>
+				<option value="2">2.ª</option>
+				<option value="3">3.ª</option>
+				<option value="4">4.ª</option>
+				<option value="5">5.ª</option>
+				<option value="6">6.ª</option>
+				<option value="7">7.ª</option>
+				<option value="8">8.ª</option>
+				<option value="9">9.ª</option>
+				<option value="10">10.ª</option>
+			</sdpi-select>
+		</sdpi-item>
+		<sdpi-item label="Título">
+			<sdpi-checkbox setting="isTitleVisible" default="true" label="Mostrar"></sdpi-checkbox>
+		</sdpi-item>
+		<div id="globalSettings"></div>
+		<script src="common.js"></script>
+	</body>
+</html>

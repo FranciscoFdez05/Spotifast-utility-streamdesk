@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="es">
+	<head>
+		<meta charset="utf-8" />
+		<title>Dato de la canción</title>
+		<link rel="stylesheet" href="common.css" />
+		<script src="sdpi-components.js"></script>
+	</head>
+	<body>
+		<sdpi-item label="Dato">
+			<sdpi-select setting="infoField" default="album">
+				<option value="album">Álbum</option>
+				<option value="artists">Artista</option>
+				<option value="title">Título</option>
+				<option value="duration">Duración</option>
+				<option value="device">Dispositivo</option>
+			</sdpi-select>
+		</sdpi-item>
+		<div id="globalSettings"></div>
+		<script src="common.js"></script>
+	</body>
+</html>

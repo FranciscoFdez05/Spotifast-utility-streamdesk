@@ -2,7 +2,7 @@
 	"$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
 	"UUID": "com.franciscofdez05.spotifast-utility-streamdesk",
 	"Name": "Spotifast Utility",
-	"Version": "0.8.0.0",
+	"Version": "0.9.0.0",
 	"Author": "Francisco",
 	"Description": "Controla Spotifast desde Stream Deck u OpenDeck: reproducción, volumen, favoritos, búsquedas y canción actual.",
 	"Category": "Spotifast Utility",
@@ -45,7 +45,7 @@
 			"Name": "Siguiente",
 			"Tooltip": "Salta a la canción siguiente.",
 			"Icon": "imgs/actions/next/icon",
-			"PropertyInspectorPath": "ui/general.html",
+			"PropertyInspectorPath": "ui/skip.html",
 			"Controllers": [
 				"Keypad"
 			],
@@ -61,7 +61,7 @@
 			"Name": "Anterior",
 			"Tooltip": "Vuelve a la canción anterior.",
 			"Icon": "imgs/actions/previous/icon",
-			"PropertyInspectorPath": "ui/general.html",
+			"PropertyInspectorPath": "ui/skip.html",
 			"Controllers": [
 				"Keypad"
 			],
@@ -190,6 +190,134 @@
 			"States": [
 				{
 					"Image": "imgs/actions/open/key",
+					"TitleAlignment": "bottom"
+				}
+			]
+		},
+		{
+			"UUID": "com.franciscofdez05.spotifast-utility-streamdesk.queue-track",
+			"Name": "Canción en cola",
+			"Tooltip": "Muestra la portada de una canción de la cola; al pulsar salta hasta ella.",
+			"Icon": "imgs/actions/queue-track/icon",
+			"PropertyInspectorPath": "ui/queue-track.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/queue-track/key",
+					"TitleAlignment": "bottom"
+				}
+			]
+		},
+		{
+			"UUID": "com.franciscofdez05.spotifast-utility-streamdesk.queue-list",
+			"Name": "Lista de cola",
+			"Tooltip": "Muestra las tres canciones siguientes; al pulsar abre Spotifast.",
+			"Icon": "imgs/actions/queue-list/icon",
+			"PropertyInspectorPath": "ui/general.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/queue-list/key",
+					"TitleAlignment": "bottom"
+				}
+			]
+		},
+		{
+			"UUID": "com.franciscofdez05.spotifast-utility-streamdesk.progress",
+			"Name": "Progreso",
+			"Tooltip": "Muestra el tiempo de la canción y una barra; al pulsar alterna la reproducción.",
+			"Icon": "imgs/actions/progress/icon",
+			"PropertyInspectorPath": "ui/progress.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/progress/key",
+					"TitleAlignment": "bottom"
+				}
+			]
+		},
+		{
+			"UUID": "com.franciscofdez05.spotifast-utility-streamdesk.track-info",
+			"Name": "Dato de la canción",
+			"Tooltip": "Muestra el álbum, el artista, el título, la duración o el dispositivo.",
+			"Icon": "imgs/actions/track-info/icon",
+			"PropertyInspectorPath": "ui/track-info.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/track-info/key",
+					"TitleAlignment": "bottom"
+				}
+			]
+		},
+		{
+			"UUID": "com.franciscofdez05.spotifast-utility-streamdesk.shuffle",
+			"Name": "Aleatorio",
+			"Tooltip": "Activa o desactiva el modo aleatorio.",
+			"Icon": "imgs/actions/shuffle/icon",
+			"PropertyInspectorPath": "ui/shuffle.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/shuffle/key",
+					"TitleAlignment": "bottom"
+				}
+			]
+		},
+		{
+			"UUID": "com.franciscofdez05.spotifast-utility-streamdesk.repeat",
+			"Name": "Repetir",
+			"Tooltip": "Cambia el modo de repetición.",
+			"Icon": "imgs/actions/repeat/icon",
+			"PropertyInspectorPath": "ui/repeat.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/repeat/key",
+					"TitleAlignment": "bottom"
+				}
+			]
+		},
+		{
+			"UUID": "com.franciscofdez05.spotifast-utility-streamdesk.seek",
+			"Name": "Avanzar o retroceder",
+			"Tooltip": "Salta unos segundos dentro de la canción.",
+			"Icon": "imgs/actions/seek/icon",
+			"PropertyInspectorPath": "ui/seek.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/seek/key",
+					"TitleAlignment": "bottom"
+				}
+			]
+		},
+		{
+			"UUID": "com.franciscofdez05.spotifast-utility-streamdesk.mute",
+			"Name": "Silenciar",
+			"Tooltip": "Silencia Spotifast o recupera el volumen.",
+			"Icon": "imgs/actions/mute/icon",
+			"PropertyInspectorPath": "ui/general.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/mute/key",
 					"TitleAlignment": "bottom"
 				}
 			]

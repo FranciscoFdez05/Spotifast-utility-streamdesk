@@ -2,7 +2,7 @@
 // y los códigos de salida a errores de dominio.
 
 import { commandTimeoutMs } from "../config/constants";
-import type { PlayPauseMode, SearchSettings } from "../config/settings";
+import type { PlayPauseMode, RepeatMode, SearchSettings, ShuffleMode } from "../config/settings";
 import type { ExecutableLocator } from "./executableLocator";
 import { parseNowPlaying, type PlayerStatus } from "./playerStatus";
 import type { ProcessResult, ProcessRunner } from "./processRunner";
@@ -45,6 +45,19 @@ export class SpotifastClient {
 
 	public toggleLike(): Promise<void> {
 		return this.#send(["like"]);
+	}
+
+	public setShuffle(mode: ShuffleMode): Promise<void> {
+		return this.#send(mode === "toggle" ? ["shuffle"] : ["shuffle", mode]);
+	}
+
+	public setRepeat(mode: RepeatMode): Promise<void> {
+		return this.#send(mode === "cycle" ? ["repeat"] : ["repeat", mode]);
+	}
+
+	// El separador "--" evita que los segundos negativos se lean como opción.
+	public seek(seconds: number): Promise<void> {
+		return this.#send(["seek", "--", String(seconds)]);
 	}
 
 	// Sube (positivo) o baja (negativo) el volumen; la CLI admite de 1 a 100 por llamada.

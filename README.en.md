@@ -9,7 +9,7 @@
 <h1 align="center">Spotifast-utility-streamdesk</h1>
 
 <p align="center">
-	<a href="https://github.com/FranciscoFdez05/Spotifast-utility-streamdesk/releases/latest"><img src="https://img.shields.io/badge/version-0.8.0-3DDC97" alt="Version 0.8.0" /></a>
+	<a href="https://github.com/FranciscoFdez05/Spotifast-utility-streamdesk/releases/latest"><img src="https://img.shields.io/badge/version-0.9.0-3DDC97" alt="Version 0.9.0" /></a>
 	<img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4" alt="Windows 10 and 11" />
 	<img src="https://img.shields.io/badge/Stream%20Deck-7.1%2B-14181D" alt="Stream Deck 7.1 or later" />
 	<img src="https://img.shields.io/badge/OpenDeck-compatible-3DDC97" alt="OpenDeck compatible" />
@@ -28,8 +28,17 @@ The plugin interface is in Spanish only, so the name shown in the action list is
 
 | Action | What it does | What it shows |
 | --- | --- | --- |
-| Play / Pause (Play / Pausa) | Toggles playback, or forces play or pause | Current state |
-| Next and Previous (Siguiente, Anterior) | Change track | Icon |
+| Play / Pause (Play / Pausa) | Toggles playback, or forces play or pause | Cover art, title and current state |
+| Next (Siguiente) | Skips to the next track | Cover art and title of the next track |
+| Previous (Anterior) | Returns to the previous track | Cover art and title of the previous track |
+| Queued track (Canción en cola) | Skips to the track at the chosen position, from 1 to 10 | Cover art, title and position |
+| Queue list (Lista de cola) | Opens Spotifast | Titles of the next three tracks |
+| Progress (Progreso) | Toggles playback | Elapsed or remaining time and a bar |
+| Track detail (Dato de la canción) | Toggles playback | Album, artist, title, duration or device |
+| Seek (Avanzar o retroceder) | Jumps 5 to 60 seconds within the track | Seconds to jump |
+| Shuffle (Aleatorio) | Toggles it, or turns it on or off | Current state |
+| Repeat (Repetir) | Cycles the mode or sets one | Current mode |
+| Mute (Silenciar) | Mutes or restores the volume | Volume or muted |
 | Volume up and down (Subir volumen, Bajar volumen) | Change the volume in steps of 1 to 25% | Current volume |
 | Volume dial (Volumen (dial)) | Rotate to adjust, press to mute, touch the screen to toggle playback | Track, volume and bar |
 | Like (Me gusta) | Adds the track to your favourites or removes it | Filled or outlined heart |
@@ -120,6 +129,13 @@ The file is written to `dist/`. Other commands:
 | Setting | Applies to | Default |
 | --- | --- | --- |
 | On press (Al pulsar) | Play / Pause | Toggle |
+| On press (Al pulsar) | Shuffle, Repeat | Toggle, next mode |
+| Cover art (Portada) | Play / Pause, Next, Previous | Show |
+| Title (Título) | Play / Pause, Next, Previous, Queued track | Show |
+| Position (Posición) | Queued track | 1 |
+| Time (Tiempo) | Progress | Elapsed |
+| Detail (Dato) | Track detail | Album |
+| Jump (Salto) | Seek | Forward 10 s |
 | Step (Paso) | Volume actions | 5% |
 | Search and Type (Buscar, Tipo) | Search and play | Empty, track |
 | Spotifast.exe | All keys | Automatic detection |
@@ -127,6 +143,10 @@ The file is written to `dist/`. Other commands:
 | Long text (Textos largos) | All keys | Scroll |
 
 Automatic detection looks in `%LOCALAPPDATA%\Programs\Spotifast` and in the PATH. If you use the portable version or another folder, type the path in **Spotifast.exe**. The portable version only answers to its own executable.
+
+The cover art is downloaded from the address Spotifast provides, on Spotify's image servers. If you turn off **Portada**, those keys download nothing.
+
+The queue is read from Spotifast's `session.json` file, without modifying it, because its command line does not offer it.
 
 ### Differences between the two programs
 
@@ -139,12 +159,16 @@ Automatic detection looks in `%LOCALAPPDATA%\Programs\Spotifast` and in the PATH
 ### Limitations
 
 - **Like** is not available in multi actions, because Spotifast can only toggle it.
+- Spotifast saves the queue every 30 seconds while music plays, so changes such as adding a track or turning on shuffle can take that long to appear. While the queue is unknown, the key shows `Esperando` (waiting).
+- The format of `session.json` is internal to Spotifast and a future version could change it. Only the queue keys would be affected.
+- **Previous** restarts the track once more than three seconds have played, as Spotifast does; press again to reach the one on the cover.
+- The plugin works out the previous track from what it sees playing and, when it starts, from Spotifast's history (`history.json`), which only includes tracks played for at least 30 seconds.
+- **Queued track** skips one track at a time until it reaches the chosen one, so the rest of the queue is kept.
 - When a search finds nothing, Spotifast says so in its window and the key cannot tell.
 - The plugin interface is in Spanish only.
 
 ### Future improvements
 
-- Show the cover art, which Spotifast already provides as a web address. It requires downloading images from Spotify's servers.
 - Use the Spotify Web API for features the command line does not offer. It requires Premium, your own Client ID and an OAuth sign-in.
 
 ## 🤝 Contributing 🤝

@@ -6,10 +6,17 @@ import { errorLabelMs } from "../config/constants";
 import { colors, type IconName } from "../rendering/icons";
 import { needsMarquee, renderKey, type KeyView } from "../rendering/keyRenderer";
 import type { PlayerStatus } from "../services/playerStatus";
+import type { QueueItem } from "../services/queue";
 import { getErrorLabel, type SpotifastErrorKind } from "../services/spotifastError";
 import type { PluginServices } from "./pluginServices";
 
-export type ViewContext = { status: PlayerStatus; settings: JsonObject };
+export type ViewContext = {
+	status: PlayerStatus;
+	settings: JsonObject;
+	// null si aún no se conoce la cola o la tecla no la necesita.
+	upcoming: readonly QueueItem[] | null;
+	previous: QueueItem | null;
+};
 
 export type KeyPresenterOptions = {
 	target: { id: string; setImage(image: string): Promise<void> };
@@ -17,8 +24,9 @@ export type KeyPresenterOptions = {
 	idleIcon: IconName;
 	// false en las teclas que siguen siendo útiles con Spotifast cerrado.
 	isStatusRequired: boolean;
+	isQueueRequired: boolean;
 	buildView: (context: ViewContext) => KeyView;
-	services: Pick<PluginServices, "poller" | "settingsStore" | "marqueeClock" | "logError">;
+	services: Pick<PluginServices, "poller" | "coverCache" | "queueStore" | "previousTracks" | "settingsStore" | "marqueeClock" | "logError">;
 };
 
 export class KeyPresenter {
@@ -36,10 +44,15 @@ export class KeyPresenter {
 	}
 
 	public start(): void {
-		const { services, target, isStatusRequired } = this.#options;
+		const { services, target, isStatusRequired, isQueueRequired } = this.#options;
 		if (isStatusRequired) {
 			services.poller.subscribe(target.id, () => this.#render());
 		}
+		if (isQueueRequired) {
+			services.queueStore.subscribe(target.id, () => this.#render());
+			services.previousTracks.subscribe(target.id, () => this.#render());
+		}
+		services.coverCache.subscribe(target.id, () => this.#render());
 		services.settingsStore.subscribe(target.id, () => this.#render());
 		this.#render();
 	}
@@ -47,6 +60,9 @@ export class KeyPresenter {
 	public stop(): void {
 		const { services, target } = this.#options;
 		services.poller.unsubscribe(target.id);
+		services.queueStore.unsubscribe(target.id);
+		services.previousTracks.unsubscribe(target.id);
+		services.coverCache.unsubscribe(target.id);
 		services.settingsStore.unsubscribe(target.id);
 		services.marqueeClock.stop(target.id);
 		clearTimeout(this.#errorTimer);
@@ -97,7 +113,7 @@ export class KeyPresenter {
 	}
 
 	#getView(): KeyView {
-		const { services, idleIcon, isStatusRequired, buildView } = this.#options;
+		const { services, idleIcon, isStatusRequired, isQueueRequired, buildView } = this.#options;
 		const { status } = services.poller;
 
 		if (this.#error !== null) {
@@ -107,7 +123,8 @@ export class KeyPresenter {
 			const color = status.reason === "closed" ? colors.muted : colors.error;
 			return { icon: idleIcon, iconColor: color, lines: [getErrorLabel(status.reason)], lineColor: color };
 		}
-		return buildView({ status, settings: this.#settings });
+		const upcoming = isQueueRequired && status.kind === "track" ? services.queueStore.getUpcoming(status) : null;
+		return buildView({ status, settings: this.#settings, upcoming, previous: services.previousTracks.latest });
 	}
 
 	// Repetir una imagen idéntica haría trabajar a OpenDeck, que guarda cada cambio en el perfil.

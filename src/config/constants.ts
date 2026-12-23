@@ -20,6 +20,15 @@ export const defaultVolumeStep = 5;
 export const minVolumeStep = 1;
 export const maxVolumeStep = 100;
 
+export const defaultSeekSeconds = 10;
+export const maxSeekSeconds = 600;
+
+export const maxQueuePosition = 10;
+
+export const maxPreviousTracks = 50;
+// Sin cambios de estado durante este tiempo, pueden haber sonado canciones que el plugin no ha visto.
+export const historyGapMs = 30_000;
+
 // Límite que aplica el propio Spotifast al texto de play-search.
 export const maxSearchLength = 200;
 
@@ -27,3 +36,10 @@ export const maxSearchLength = 200;
 export const marqueeIntervalMs = 500;
 
 export const errorLabelMs = 3_000;
+
+export const coverTimeoutMs = 10_000;
+// Debe superar las portadas que caben a la vez en las teclas, o se descargarían en bucle.
+export const coverCacheSize = 40;
+export const coverRetryMs = 30_000;
+// Las portadas de Spotify rondan los 100 KB; el límite solo evita enviar imágenes enormes a la tecla.
+export const maxCoverBytes = 2_000_000;

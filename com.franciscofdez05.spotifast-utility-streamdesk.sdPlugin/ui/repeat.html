@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="es">
+	<head>
+		<meta charset="utf-8" />
+		<title>Repetir</title>
+		<link rel="stylesheet" href="common.css" />
+		<script src="sdpi-components.js"></script>
+	</head>
+	<body>
+		<sdpi-item label="Al pulsar">
+			<sdpi-select setting="repeatMode" default="cycle">
+				<option value="cycle">Siguiente modo</option>
+				<option value="off">No repetir</option>
+				<option value="context">Repetir lista</option>
+				<option value="track">Repetir canción</option>
+			</sdpi-select>
+		</sdpi-item>
+		<div id="globalSettings"></div>
+		<script src="common.js"></script>
+	</body>
+</html>

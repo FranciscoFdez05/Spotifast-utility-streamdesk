@@ -9,7 +9,7 @@
 <h1 align="center">Spotifast-utility-streamdesk</h1>
 
 <p align="center">
-	<a href="https://github.com/FranciscoFdez05/Spotifast-utility-streamdesk/releases/latest"><img src="https://img.shields.io/badge/versi%C3%B3n-0.8.0-3DDC97" alt="Versión 0.8.0" /></a>
+	<a href="https://github.com/FranciscoFdez05/Spotifast-utility-streamdesk/releases/latest"><img src="https://img.shields.io/badge/versi%C3%B3n-0.9.0-3DDC97" alt="Versión 0.9.0" /></a>
 	<img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4" alt="Windows 10 y 11" />
 	<img src="https://img.shields.io/badge/Stream%20Deck-7.1%2B-14181D" alt="Stream Deck 7.1 o superior" />
 	<img src="https://img.shields.io/badge/OpenDeck-compatible-3DDC97" alt="Compatible con OpenDeck" />
@@ -26,8 +26,17 @@ Plugin para controlar [Spotifast](https://spotifast.rocks) desde un Stream Deck,
 
 | Acción | Qué hace | Qué muestra |
 | --- | --- | --- |
-| Play / Pausa | Alterna la reproducción, o fuerza reproducir o pausar | Estado actual |
-| Siguiente y Anterior | Cambian de canción | Icono |
+| Play / Pausa | Alterna la reproducción, o fuerza reproducir o pausar | Portada, título y estado actual |
+| Siguiente | Pasa a la canción siguiente | Portada y título de la canción siguiente |
+| Anterior | Vuelve a la canción anterior | Portada y título de la canción anterior |
+| Canción en cola | Salta hasta la canción de la posición elegida, de la 1 a la 10 | Portada, título y posición |
+| Lista de cola | Abre Spotifast | Títulos de las tres canciones siguientes |
+| Progreso | Alterna la reproducción | Tiempo transcurrido o restante y barra |
+| Dato de la canción | Alterna la reproducción | Álbum, artista, título, duración o dispositivo |
+| Avanzar o retroceder | Salta de 5 a 60 segundos dentro de la canción | Segundos del salto |
+| Aleatorio | Lo alterna, activa o desactiva | Estado actual |
+| Repetir | Cambia de modo o fija uno | Modo actual |
+| Silenciar | Silencia o recupera el volumen | Volumen o silencio |
 | Subir y Bajar volumen | Cambian el volumen con un paso de 1 a 25 % | Volumen actual |
 | Volumen (dial) | Girar ajusta, pulsar silencia, tocar la pantalla alterna la reproducción | Canción, volumen y barra |
 | Me gusta | Añade o quita la canción de favoritos | Corazón relleno o vacío |
@@ -118,11 +127,22 @@ El archivo queda en `dist/`. Otros comandos:
 | Ajuste | Se aplica a | Valor por defecto |
 | --- | --- | --- |
 | Al pulsar | Play / Pausa | Alternar |
+| Al pulsar | Aleatorio, Repetir | Alternar, siguiente modo |
+| Portada | Play / Pausa, Siguiente, Anterior | Mostrar |
+| Título | Play / Pausa, Siguiente, Anterior, Canción en cola | Mostrar |
+| Posición | Canción en cola | 1 |
+| Tiempo | Progreso | Transcurrido |
+| Dato | Dato de la canción | Álbum |
+| Salto | Avanzar o retroceder | Avanzar 10 s |
 | Paso | Acciones de volumen | 5 % |
 | Buscar y Tipo | Buscar y reproducir | Vacío, canción |
 | Spotifast.exe | Todas las teclas | Detección automática |
 | Actualizar cada | Todas las teclas | 2 segundos |
 | Textos largos | Todas las teclas | Desplazar |
+
+La portada se descarga de la dirección que facilita Spotifast, en los servidores de imágenes de Spotify. Si desactivas **Portada**, esas teclas no descargan nada.
+
+La cola se lee del archivo `session.json` de Spotifast, sin modificarlo, porque su línea de comandos no la ofrece.
 
 La detección automática busca en `%LOCALAPPDATA%\Programs\Spotifast` y en el PATH. Si usas la versión portable u otra carpeta, escribe la ruta en **Spotifast.exe**. La versión portable solo responde a su propio ejecutable.
 
@@ -137,12 +157,16 @@ La detección automática busca en `%LOCALAPPDATA%\Programs\Spotifast` y en el P
 ### Limitaciones
 
 - **Me gusta** no está disponible en multiacciones, porque Spotifast solo permite alternarlo.
+- Spotifast guarda la cola cada 30 segundos mientras suena música: los cambios, como añadir una canción o activar el aleatorio, pueden tardar ese tiempo en verse. Mientras no se conoce la cola, la tecla muestra `Esperando`.
+- El formato de `session.json` es interno de Spotifast y una versión futura podría cambiarlo. Solo afectaría a las teclas de la cola.
+- **Anterior** reinicia la canción si ya han pasado más de tres segundos, como hace Spotifast; al pulsar otra vez vuelve a la de la portada.
+- La canción anterior la deduce el plugin de lo que va sonando y, al arrancar, del historial de Spotifast (`history.json`), que solo incluye las canciones escuchadas al menos 30 segundos.
+- **Canción en cola** pasa las canciones de una en una hasta llegar a la elegida, para no perder el resto de la cola.
 - Si una búsqueda no encuentra nada, Spotifast lo avisa en su ventana y la tecla no puede saberlo.
 - La interfaz del plugin está solo en español.
 
 ### Mejoras futuras
 
-- Mostrar la carátula, que Spotifast ya facilita como dirección web. Requiere descargar imágenes de los servidores de Spotify.
 - Usar la Web API de Spotify para funciones que la línea de comandos no ofrece. Requiere Premium, un Client ID propio e inicio de sesión con OAuth.
 
 ## 🤝 Contribuciones 🤝

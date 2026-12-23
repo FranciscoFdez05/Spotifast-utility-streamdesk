@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="es">
+	<head>
+		<meta charset="utf-8" />
+		<title>Progreso</title>
+		<link rel="stylesheet" href="common.css" />
+		<script src="sdpi-components.js"></script>
+	</head>
+	<body>
+		<sdpi-item label="Tiempo">
+			<sdpi-select setting="timeMode" default="elapsed">
+				<option value="elapsed">Transcurrido</option>
+				<option value="remaining">Restante</option>
+			</sdpi-select>
+		</sdpi-item>
+		<div id="globalSettings"></div>
+		<script src="common.js"></script>
+	</body>
+</html>

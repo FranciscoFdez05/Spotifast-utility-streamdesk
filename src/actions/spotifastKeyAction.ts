@@ -20,6 +20,7 @@ export abstract class SpotifastKeyAction extends SingletonAction {
 	protected readonly services: PluginServices;
 	protected abstract readonly idleIcon: IconName;
 	protected readonly isStatusRequired: boolean = true;
+	protected readonly isQueueRequired: boolean = false;
 	readonly #presenters = new Map<string, KeyPresenter>();
 
 	constructor(services: PluginServices) {
@@ -43,6 +44,7 @@ export abstract class SpotifastKeyAction extends SingletonAction {
 			settings: event.payload.settings,
 			idleIcon: this.idleIcon,
 			isStatusRequired: this.isStatusRequired,
+			isQueueRequired: this.isQueueRequired,
 			buildView: (context) => this.buildView(context),
 			services: this.services,
 		});

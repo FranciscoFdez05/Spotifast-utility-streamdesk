@@ -36,6 +36,16 @@ describe("SpotifastClient", () => {
 		]);
 	});
 
+	it("alterna o fija el aleatorio y la repetición, y salta en la canción", async () => {
+		await client.setShuffle("toggle");
+		await client.setShuffle("off");
+		await client.setRepeat("cycle");
+		await client.setRepeat("context");
+		await client.seek(-10);
+
+		expect(getSentArgs()).toEqual([["shuffle"], ["shuffle", "off"], ["repeat"], ["repeat", "context"], ["seek", "--", "-10"]]);
+	});
+
 	it("pasa la búsqueda como un único argumento literal", async () => {
 		const query = '--kind "x" & calc.exe | %PATH%';
 		await client.playSearch({ kind: "artist", query });
