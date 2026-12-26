@@ -2,7 +2,7 @@
 	"$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
 	"UUID": "com.franciscofdez05.spotifast-utility-streamdesk",
 	"Name": "Spotifast Utility",
-	"Version": "0.9.0.0",
+	"Version": "1.0.0.0",
 	"Author": "Francisco",
 	"Description": "Controla Spotifast desde Stream Deck u OpenDeck: reproducción, volumen, favoritos, búsquedas y canción actual.",
 	"Category": "Spotifast Utility",
@@ -302,6 +302,22 @@
 			"States": [
 				{
 					"Image": "imgs/actions/seek/key",
+					"TitleAlignment": "bottom"
+				}
+			]
+		},
+		{
+			"UUID": "com.franciscofdez05.spotifast-utility-streamdesk.restart",
+			"Name": "Reiniciar canción",
+			"Tooltip": "Vuelve al principio de la canción actual.",
+			"Icon": "imgs/actions/restart/icon",
+			"PropertyInspectorPath": "ui/general.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/restart/key",
 					"TitleAlignment": "bottom"
 				}
 			]

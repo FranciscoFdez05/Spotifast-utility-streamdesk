@@ -18,6 +18,7 @@ import { ProgressAction } from "./actions/progressAction";
 import { QueueListAction } from "./actions/queueListAction";
 import { QueueTrackAction } from "./actions/queueTrackAction";
 import { RepeatAction } from "./actions/repeatAction";
+import { RestartAction } from "./actions/restartAction";
 import { SeekAction } from "./actions/seekAction";
 import { ShuffleAction } from "./actions/shuffleAction";
 import { TrackInfoAction } from "./actions/trackInfoAction";
@@ -88,6 +89,7 @@ streamDeck.actions.registerAction(new TrackInfoAction(services));
 streamDeck.actions.registerAction(new ShuffleAction(services));
 streamDeck.actions.registerAction(new RepeatAction(services));
 streamDeck.actions.registerAction(new SeekAction(services));
+streamDeck.actions.registerAction(new RestartAction(services));
 streamDeck.actions.registerAction(new MuteAction(services));
 
 // El Property Inspector no tiene acceso al disco: pregunta aquí qué ejecutable se va a usar.

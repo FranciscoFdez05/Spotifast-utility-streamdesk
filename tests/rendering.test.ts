@@ -54,6 +54,12 @@ describe("imagen de las teclas", () => {
 		expect([0, 185_000, 3_729_000].map(formatTime)).toEqual(["0:00", "3:05", "1:02:09"]);
 	});
 
+	it("recorta un texto enorme sin bloquear el plugin", () => {
+		const startMs = performance.now();
+		expect(truncateText("ñ".repeat(100_000), 25)).toMatch(/^ñ{2,20}…$/);
+		expect(performance.now() - startMs).toBeLessThan(1_000);
+	});
+
 	it("recorta con puntos suspensivos si la marquesina está desactivada", () => {
 		const title = "Una canción con un título larguísimo";
 		const truncated = truncateText(title, 25);

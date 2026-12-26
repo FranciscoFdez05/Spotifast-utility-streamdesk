@@ -2,7 +2,7 @@
 
 import type { JsonObject } from "@elgato/utils";
 
-import { parseGlobalSettings, type GlobalSettings } from "./settings";
+import { parseGlobalSettings, toSettings, type GlobalSettings } from "./settings";
 
 export class GlobalSettingsStore {
 	readonly #listeners = new Map<string, () => void>();
@@ -12,8 +12,8 @@ export class GlobalSettingsStore {
 		return this.#settings;
 	}
 
-	public update(raw: JsonObject): void {
-		const settings = parseGlobalSettings(raw);
+	public update(raw: JsonObject | null | undefined): void {
+		const settings = parseGlobalSettings(toSettings(raw));
 		if (JSON.stringify(settings) === JSON.stringify(this.#settings)) {
 			return;
 		}

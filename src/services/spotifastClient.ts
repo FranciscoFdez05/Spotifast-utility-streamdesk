@@ -60,6 +60,11 @@ export class SpotifastClient {
 		return this.#send(["seek", "--", String(seconds)]);
 	}
 
+	// A diferencia de "previous", nunca pasa a la canción anterior.
+	public restart(): Promise<void> {
+		return this.#send(["seek-to", "0"]);
+	}
+
 	// Sube (positivo) o baja (negativo) el volumen; la CLI admite de 1 a 100 por llamada.
 	public changeVolume(delta: number): Promise<void> {
 		const amount = Math.min(100, Math.abs(Math.round(delta)));

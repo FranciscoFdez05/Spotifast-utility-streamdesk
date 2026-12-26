@@ -9,7 +9,7 @@
 <h1 align="center">Spotifast-utility-streamdesk</h1>
 
 <p align="center">
-	<a href="https://github.com/FranciscoFdez05/Spotifast-utility-streamdesk/releases/latest"><img src="https://img.shields.io/badge/versi%C3%B3n-0.9.0-3DDC97" alt="Versión 0.9.0" /></a>
+	<a href="https://github.com/FranciscoFdez05/Spotifast-utility-streamdesk/releases/latest"><img src="https://img.shields.io/badge/versi%C3%B3n-1.0.0-3DDC97" alt="Versión 1.0.0" /></a>
 	<img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4" alt="Windows 10 y 11" />
 	<img src="https://img.shields.io/badge/Stream%20Deck-7.1%2B-14181D" alt="Stream Deck 7.1 o superior" />
 	<img src="https://img.shields.io/badge/OpenDeck-compatible-3DDC97" alt="Compatible con OpenDeck" />
@@ -34,6 +34,7 @@ Plugin para controlar [Spotifast](https://spotifast.rocks) desde un Stream Deck,
 | Progreso | Alterna la reproducción | Tiempo transcurrido o restante y barra |
 | Dato de la canción | Alterna la reproducción | Álbum, artista, título, duración o dispositivo |
 | Avanzar o retroceder | Salta de 5 a 60 segundos dentro de la canción | Segundos del salto |
+| Reiniciar canción | Vuelve al principio de la canción actual | Icono |
 | Aleatorio | Lo alterna, activa o desactiva | Estado actual |
 | Repetir | Cambia de modo o fija uno | Modo actual |
 | Silenciar | Silencia o recupera el volumen | Volumen o silencio |
@@ -115,9 +116,11 @@ El archivo queda en `dist/`. Otros comandos:
 
 ### Publicar una versión
 
-1. Sube la versión en `package.json`, en `Version` de `manifest.json` (con cuatro números, por ejemplo `0.2.0.0`) y en la insignia de versión de los dos README.
-2. Crea y sube la etiqueta: `git tag v0.2.0` y `git push origin v0.2.0`.
-3. GitHub Actions pasa el lint y los tests, genera el `.streamDeckPlugin` y lo publica en una release. Si la etiqueta no coincide con la versión de `package.json`, falla sin publicar.
+1. Sube la versión en `package.json`, en `Version` de `manifest.json` (con cuatro números, por ejemplo `1.2.0.0`) y en la insignia de versión de los dos README.
+2. Describe los cambios en una sección nueva de [CHANGELOG.md](CHANGELOG.md): será la descripción de la release.
+3. Crea y sube la etiqueta: `git tag v1.2.0` y `git push origin v1.2.0`.
+4. GitHub Actions pasa el lint y los tests, y crea una release en borrador con el `.streamDeckPlugin` y `SHA256SUMS`. Falla si la etiqueta no coincide con la versión de `package.json` o si falta su sección en `CHANGELOG.md`.
+5. Revisa el borrador y publícalo.
 
 ## 📋 Guía de uso 🕹
 
@@ -177,7 +180,7 @@ Los tests incluyen un anfitrión simulado que arranca el plugin compilado con el
 
 ## 📜 Licencia
 
-[MIT](LICENSE). Incluye [sdpi-components](https://sdpi-components.dev) (MIT) e iconos basados en [Material Icons](https://github.com/google/material-design-icons) (Apache 2.0).
+[MIT](LICENSE). Incluye [sdpi-components](https://sdpi-components.dev) (MIT) e iconos basados en [Material Icons](https://github.com/google/material-design-icons) (Apache 2.0). El plugin instalado lleva todas las licencias en `THIRD-PARTY-NOTICES.txt`.
 
 Proyecto independiente, sin relación con Spotify, Elgato, OpenDeck ni los autores de Spotifast.
 

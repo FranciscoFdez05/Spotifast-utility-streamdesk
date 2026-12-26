@@ -10,6 +10,7 @@ import {
 } from "@elgato/streamdeck";
 import type { JsonObject } from "@elgato/utils";
 
+import { toSettings } from "../config/settings";
 import type { IconName } from "../rendering/icons";
 import type { KeyView } from "../rendering/keyRenderer";
 import { toSpotifastError } from "../services/spotifastError";
@@ -41,7 +42,7 @@ export abstract class SpotifastKeyAction extends SingletonAction {
 		this.#presenters.get(event.action.id)?.stop();
 		const presenter = new KeyPresenter({
 			target: event.action,
-			settings: event.payload.settings,
+			settings: toSettings(event.payload.settings),
 			idleIcon: this.idleIcon,
 			isStatusRequired: this.isStatusRequired,
 			isQueueRequired: this.isQueueRequired,
@@ -58,12 +59,12 @@ export abstract class SpotifastKeyAction extends SingletonAction {
 	}
 
 	public override onDidReceiveSettings(event: DidReceiveSettingsEvent): void {
-		this.#presenters.get(event.action.id)?.updateSettings(event.payload.settings);
+		this.#presenters.get(event.action.id)?.updateSettings(toSettings(event.payload.settings));
 	}
 
 	public override async onKeyDown(event: KeyDownEvent): Promise<void> {
 		try {
-			await this.execute(event.payload.settings);
+			await this.execute(toSettings(event.payload.settings));
 			this.#presenters.get(event.action.id)?.clearError();
 		} catch (error) {
 			const spotifastError = toSpotifastError(error);

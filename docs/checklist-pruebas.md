@@ -4,7 +4,7 @@ Ejecuta los dos bloques comunes en cada programa y, después, su bloque propio. 
 
 ## Teclas (en los dos programas)
 
-- [ ] La categoría **Spotifast Utility** muestra dieciocho acciones, todas con icono.
+- [ ] La categoría **Spotifast Utility** muestra diecinueve acciones, todas con icono.
 - [ ] **Play / Pausa** cambia la reproducción y el icono.
 - [ ] **Play / Pausa** muestra la portada y el título, la atenúa en pausa y la cambia al pasar de canción. Al desactivar **Portada** vuelve el icono solo.
 - [ ] **Siguiente** y **Anterior** cambian de canción, y cada una muestra la portada y el título de la canción a la que lleva.
@@ -12,6 +12,7 @@ Ejecuta los dos bloques comunes en cada programa y, después, su bloque propio. 
 - [ ] **Canción en cola** en la posición 3 salta justo a esa canción.
 - [ ] **Progreso** avanza y **Dato de la canción** muestra cada dato.
 - [ ] **Avanzar o retroceder** salta en los dos sentidos.
+- [ ] **Reiniciar canción** vuelve al principio de la misma canción, tanto en los primeros segundos como más adelante.
 - [ ] **Aleatorio**, **Repetir** y **Silenciar** cambian y muestran el estado de Spotifast.
 - [ ] **Subir volumen** y **Bajar volumen** cambian el porcentaje de la tecla y el de Spotifast.
 - [ ] **Me gusta** rellena el corazón y, al repetir, lo vacía.

@@ -45,6 +45,11 @@ export type SearchSettings = {
 	query: string;
 };
 
+// El programa anfitrión podría enviar null en lugar de un objeto si el perfil está dañado.
+export function toSettings(raw: JsonObject | null | undefined): JsonObject {
+	return raw ?? {};
+}
+
 // Devuelve los ajustes globales completos a partir del JSON guardado.
 export function parseGlobalSettings(raw: JsonObject): GlobalSettings {
 	return {

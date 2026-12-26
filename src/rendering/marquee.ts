@@ -44,11 +44,17 @@ export function truncateText(text: string, fontSize: number): string {
 	if (!isOverflowing(text, fontSize)) {
 		return text;
 	}
-	const characters = Array.from(text);
-	while (characters.length > 1 && isOverflowing(`${characters.join("")}…`, fontSize)) {
-		characters.pop();
+	// Avanza desde el principio: recortar desde el final bloquearía el plugin con textos enormes.
+	let visibleText = "";
+	let widthInEms = getCharacterWidth("…");
+	for (const character of text) {
+		widthInEms += getCharacterWidth(character);
+		if (visibleText !== "" && Math.ceil(widthInEms * fontSize) > availableWidth) {
+			break;
+		}
+		visibleText += character;
 	}
-	return `${characters.join("").trimEnd()}…`;
+	return `${visibleText.trimEnd()}…`;
 }
 
 function getCharacterWidth(character: string): number {

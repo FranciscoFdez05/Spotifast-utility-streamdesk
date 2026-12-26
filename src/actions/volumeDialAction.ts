@@ -11,7 +11,7 @@ import {
 import type { JsonObject } from "@elgato/utils";
 
 import { pluginUuid } from "../config/constants";
-import { parseVolumeStep } from "../config/settings";
+import { parseVolumeStep, toSettings } from "../config/settings";
 import { colors } from "../rendering/icons";
 import { renderDialIcon } from "../rendering/keyRenderer";
 import type { PlayerStatus } from "../services/playerStatus";
@@ -49,7 +49,7 @@ export class VolumeDialAction extends SingletonAction {
 	}
 
 	public override onDialRotate(event: DialRotateEvent): Promise<void> {
-		this.#pendingDelta += event.payload.ticks * parseVolumeStep(event.payload.settings);
+		this.#pendingDelta += event.payload.ticks * parseVolumeStep(toSettings(event.payload.settings));
 		return this.#run(event.action, () => this.#sendPendingVolume());
 	}
 

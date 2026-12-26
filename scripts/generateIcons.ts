@@ -31,6 +31,7 @@ const actionIcons: Record<string, IconName> = {
 	shuffle: "shuffle",
 	repeat: "repeat",
 	seek: "forward",
+	restart: "replay",
 	mute: "volumeOff",
 };
 

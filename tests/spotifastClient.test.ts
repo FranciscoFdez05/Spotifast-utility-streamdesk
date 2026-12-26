@@ -42,8 +42,12 @@ describe("SpotifastClient", () => {
 		await client.setRepeat("cycle");
 		await client.setRepeat("context");
 		await client.seek(-10);
+		await client.restart();
 
-		expect(getSentArgs()).toEqual([["shuffle"], ["shuffle", "off"], ["repeat"], ["repeat", "context"], ["seek", "--", "-10"]]);
+		expect(getSentArgs()).toEqual([
+			...[["shuffle"], ["shuffle", "off"], ["repeat"], ["repeat", "context"]],
+			...[["seek", "--", "-10"], ["seek-to", "0"]],
+		]);
 	});
 
 	it("pasa la búsqueda como un único argumento literal", async () => {

@@ -8,7 +8,7 @@ import { actionPrefix, decodeImage, OpenDeckHost, pluginFolder } from "./helpers
 
 const keyActions = [
 	...["play-pause", "next", "previous", "volume-up", "volume-down", "like", "play-search", "now-playing", "open"],
-	...["queue-track", "queue-list", "progress", "track-info", "shuffle", "repeat", "seek", "mute"],
+	...["queue-track", "queue-list", "progress", "track-info", "shuffle", "repeat", "seek", "restart", "mute"],
 ];
 
 // Eventos que OpenDeck 2.14.3 sabe interpretar; cualquier otro lo descarta con un aviso.
@@ -73,6 +73,19 @@ describe("plugin compilado con el protocolo de OpenDeck", () => {
 
 		await host.waitFor(isImageFor(context, "Danza &amp; rota"));
 		await host.waitFor(isImageFor(context, "Sin ejecutable"));
+	});
+
+	it("sigue funcionando si los ajustes llegan como null", async () => {
+		await startHost({ executablePath: "C:\\no-existe\\spotifast.exe" });
+		const context = host.addAction("play-search", 0);
+		await host.waitFor(isImageFor(context, "Sin ejecutable"));
+
+		const from = host.messages.length;
+		host.emit("didReceiveSettings", context, { settings: null });
+		host.emit("willAppear", context, { settings: null });
+		host.emit("keyDown", context, { settings: null });
+		await host.waitFor((message) => message.event === "showAlert" && message.context === context, from);
+		expect(host.output).toBe("");
 	});
 
 	it("informa al Property Inspector del ejecutable en uso", async () => {
